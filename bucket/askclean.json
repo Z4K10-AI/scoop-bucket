@@ -1,0 +1,31 @@
+{
+    "version": "1.0.0",
+    "description": "Frees disk space safely: never deletes anything without asking you first.",
+    "homepage": "https://github.com/Z4K10-AI/askclean",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Z4K10-AI/askclean/releases/download/v1.0.0/askclean_1.0.0_windows_amd64.zip",
+            "hash": "f5ae7c7bd29cc476c9d67acbca9453c66f2b96872511aaf4d536991d97a1da1c"
+        },
+        "arm64": {
+            "url": "https://github.com/Z4K10-AI/askclean/releases/download/v1.0.0/askclean_1.0.0_windows_arm64.zip",
+            "hash": "de1349077cb8814d0518d7b49df17f97508defc5b711a13018375defad90868e"
+        }
+    },
+    "bin": "askclean.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Z4K10-AI/askclean/releases/download/v$version/askclean_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Z4K10-AI/askclean/releases/download/v$version/askclean_$version_windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

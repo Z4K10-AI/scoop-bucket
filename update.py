@@ -49,6 +49,7 @@ manifest = {
 }
 text = json.dumps(manifest, indent=4) + "\n"
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bucket", "askclean.json")
+os.makedirs(os.path.dirname(path), exist_ok=True)
 old = open(path).read() if os.path.exists(path) else ""
 if old != text:
     open(path, "w").write(text)
