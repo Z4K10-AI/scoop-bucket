@@ -1,0 +1,29 @@
+name: Update askclean
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Write the newest release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 update.py
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- bucket/askclean.json && git ls-files --error-unmatch bucket/askclean.json >/dev/null 2>&1; then
+            echo "no change"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/askclean.json
+          git commit -m "askclean $(sed -n 's/.*version.\{1,4\}\([0-9][0-9.]*\).*/\1/p' bucket/askclean.json | head -1)"
+          git push
